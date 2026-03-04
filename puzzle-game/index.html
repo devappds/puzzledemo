@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sliding Puzzle</title>
+  <link rel="stylesheet" href="src/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Sliding Puzzle<span>Arrange tiles 1 → N in order</span></h1>
+    </header>
+
+    <div class="difficulty">
+      <button class="diff-btn active" data-size="3">Easy&nbsp;3×3</button>
+      <button class="diff-btn" data-size="4">Medium&nbsp;4×4</button>
+      <button class="diff-btn" data-size="5">Hard&nbsp;5×5</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-label">Moves</span>
+        <span class="stat-value" id="moves">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer">0:00</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Best</span>
+        <span class="stat-value" id="best">--</span>
+      </div>
+    </div>
+
+    <div class="board-wrapper">
+      <div id="board" class="board"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="shuffle-btn">Shuffle</button>
+      <button class="btn btn-secondary" id="hint-btn">Hint</button>
+    </div>
+
+    <p class="hint-text" id="hint-text"></p>
+
+    <p class="footer">Click a tile adjacent to the blank space &bull; Arrow keys also work</p>
+
+    <!-- Win overlay -->
+    <div id="win-overlay" class="win-overlay hidden">
+      <div class="win-card">
+        <span class="win-emoji">🎉</span>
+        <h2>Puzzle Solved!</h2>
+        <p id="win-stats"></p>
+        <p id="win-best-msg" class="win-best"></p>
+        <button class="btn btn-primary" id="play-again-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/js/Puzzle.js"></script>
+  <script src="src/js/Storage.js"></script>
+  <script src="src/js/main.js"></script>
+</body>
+</html>
